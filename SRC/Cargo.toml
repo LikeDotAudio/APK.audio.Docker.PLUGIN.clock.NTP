@@ -1,0 +1,12 @@
+[package]
+name = "apkaudio-data-ntp"
+version = "0.1.0"
+edition = "2021"
+description = "Reads and checks the DATA.NTP OcaBin manifests (Bare Metal rule 1: write the reader first)."
+license = "MIT"
+
+# Its own workspace: not a DISCOVERY.Engine member, so no image builds it.
+[workspace]
+
+[dependencies]
+serde_json = "1.0"
