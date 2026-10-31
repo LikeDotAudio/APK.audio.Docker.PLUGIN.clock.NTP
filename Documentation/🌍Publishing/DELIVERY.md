@@ -5,3 +5,11 @@
 Not built, not baked into any image, not served. It reaches readers only as a file in a checkout. Its reader is the crate in `SRC/` (own workspace): `cd SRC && cargo test` reads and checks it. Smoke: `python3 .apk.scripts/smoke.py PODS/POD.THICK/DATA/DATA.NTP` (root; repo pushed) — [SMOKE.md](../%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md).
 
 **Not automated:** no CI runs the reader, no service consumes the file, no live URL.
+
+## Delivered from the 2026-10-30 audit
+
+- **One shared reader** — `build.rs` + `src/lib.rs` now call `apkaudio-ocabin` (DATA.ESP32 `SRC/ocabin`, by `rev`); this crate names only `TREE` (`NTP`, `{node}`). Verified: `cd SRC && cargo test --locked` (2 pass; local patch → local ocabin + contracts 0.2.0) and the root lane `.apk.scripts/check.sh data-readers`; standalone copy (no patch) builds and fetches the pinned rev, and its test fails only because `sdk-v0.5` lacks the NTP target (expected until the next SDK tag).
+- **NTP root from the contract** — `NTP` is in `apkaudio_contracts::topics::BAREMETAL_TARGETS` (0.2.0, DA-03); the root is built by `topics::baremetal("NTP", [])` and every topic checked by `topics::parse`. Hand-typed `TOPIC_ROOT` removed.
+- **Manifest versioned and marked declaration-only** — `CLOCK.NTP.json` carries `schema_version: 1` and `"phase": "planned"` (refused if missing; `live` would need `implemented_by`); README says "No runtime consumer — declaration-only" and the stale "only half kept" contradiction is gone (DA-04 README part). The consumer itself: waiting on the OS Clock tab (handoff filed).
+- **CI as one local command** — `cd SRC && cargo test --locked`, run by the root lane `.apk.scripts/check.sh data-readers` (no new gating in the root deploy).
+- **CC-02** — the planned/live marker is `phase`, not `status` (the liveness vocabulary); `check_state_words.py` 0 findings.

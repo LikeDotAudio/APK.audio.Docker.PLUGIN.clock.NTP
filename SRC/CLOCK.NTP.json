@@ -1,6 +1,8 @@
 {
   "CLOCK:NTP": {
     "type": "OcaBin",
+    "schema_version": 1,
+    "phase": "planned",
     "description": {
       "En": "⏰ Network Time Protocol (NTP) bare metal clock — stratum 1/2 time server and client discipline."
     },

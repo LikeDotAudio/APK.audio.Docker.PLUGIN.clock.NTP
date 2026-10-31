@@ -1,14 +1,21 @@
 [package]
 name = "apkaudio-data-ntp"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Reads and checks the DATA.NTP OcaBin manifests (Bare Metal rule 1: write the reader first)."
 license = "MIT"
 
 # Its own workspace: not a DISCOVERY.Engine member, so no image builds it.
+# Root check lane: `.apk.scripts/check.sh data-readers`.
 [workspace]
 
 [dependencies]
-# The same lexical spelling every other crate uses (DA-03).
-apkaudio-contracts = { path = "../../../NODE.BareMetal/SRC/contracts/rust" }
-serde_json = "1.0"
+# The one OcaBin reader every DATA tree shares, from DATA.ESP32 (SRC/ocabin)
+# by rev, as plugin_standalone.py pins siblings. In the monorepo the locally
+# generated, git-excluded .cargo/config.toml patches it (and the SDK
+# contracts it reads topics with) to the local checkout. A rule change in
+# ocabin: commit DATA.ESP32, then bump this rev.
+apkaudio-ocabin = { git = "https://github.com/LikeDotAudio/APK.plugin.modules.ESP32", rev = "294f56f956574ddd29da5230c435d2f46290774d" }
+
+[build-dependencies]
+apkaudio-ocabin = { git = "https://github.com/LikeDotAudio/APK.plugin.modules.ESP32", rev = "294f56f956574ddd29da5230c435d2f46290774d", default-features = false }
