@@ -21,6 +21,7 @@ dependencies = [
 name = "apkaudio-data-ntp"
 version = "0.2.0"
 dependencies = [
+ "apkaudio-contracts",
  "apkaudio-ocabin",
 ]
 
