@@ -11,13 +11,13 @@ license = "MIT"
 
 [dependencies]
 # The contract this tree's topics come from (BareMetal targets), the same tag ocabin builds against.
-apkaudio-contracts = { git = "https://github.com/LikeDotAudio/APK.plugin.SDK", tag = "sdk-v0.6" }
+apkaudio-contracts = { git = "https://github.com/LikeDotAudio/APK.plugin.SDK", tag = "sdk-v0.7" }
 # The one OcaBin reader every DATA tree shares, from DATA.ESP32 (SRC/ocabin)
-# by rev, as plugin_standalone.py pins siblings. In the monorepo the locally
+# by release tag. In the monorepo the locally
 # generated, git-excluded .cargo/config.toml patches it (and the SDK
 # contracts it reads topics with) to the local checkout. A rule change in
-# ocabin: commit DATA.ESP32, then bump this rev.
-apkaudio-ocabin = { git = "https://github.com/LikeDotAudio/APK.plugin.modules.ESP32", rev = "35cc7e5d37ad2faaa363c65435a549e7ef80a49c" }
+# ocabin: release (tag) DATA.ESP32, then bump this tag.
+apkaudio-ocabin = { git = "https://github.com/LikeDotAudio/APK.plugin.modules.ESP32", tag = "esp32-v0.2.0" }
 
 [build-dependencies]
-apkaudio-ocabin = { git = "https://github.com/LikeDotAudio/APK.plugin.modules.ESP32", rev = "35cc7e5d37ad2faaa363c65435a549e7ef80a49c", default-features = false }
+apkaudio-ocabin = { git = "https://github.com/LikeDotAudio/APK.plugin.modules.ESP32", tag = "esp32-v0.2.0", default-features = false }
