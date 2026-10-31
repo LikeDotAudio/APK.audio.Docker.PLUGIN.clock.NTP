@@ -19,5 +19,7 @@ sibling convention); the contracts come with it from APK.plugin.SDK `tag = "sdk-
 locally generated, git-excluded `SRC/.cargo/config.toml` patches both to the local checkout, so `cargo test`
 here builds the reader and contracts being edited. The root is built from the contract
 (`topics::baremetal("NTP", [])` + `/{node}`) and every topic is checked with `topics::parse`. Each manifest
-carries `schema_version: 1` and `phase` (`planned` here: nothing serves this tree). The layout check
+carries `schema_version: 1` and `phase` (`live` here, `implemented_by` the OS NTP clock tab
+`POD.THIN/OS/Clock/ntp/mount-ntp-clock.js`, which loads this file over OsApi `/api/os/file`; the
+`NTP/{node}` topic itself has no publisher yet). The layout check
 (one JSON per folder, named after it; no stray files) replaced the hand-kept count.

@@ -37,10 +37,13 @@ mod tests {
         assert_eq!(topic_root(), "APK.audio/System/BareMetal/NTP/{node}");
     }
 
-    /// Declaration-only until something serves it: nothing publishes this
-    /// tree, so no manifest may claim to be live without naming who does.
+    /// The clock is live: the OS NTP tab (POD.THIN/OS/Clock/ntp/mount-ntp-clock.js)
+    /// loads CLOCK.NTP.json, and the manifest names it. A live manifest that
+    /// names no consumer would fail the shared reader; this holds the one name.
     #[test]
-    fn declared_not_served() {
-        assert!(read().unwrap().iter().all(|m| m.phase == Phase::Planned));
+    fn the_os_ntp_tab_is_named_as_its_consumer() {
+        let all = read().unwrap();
+        assert!(all.iter().all(|m| m.phase == Phase::Live));
+        assert!(all.iter().all(|m| m.implemented_by.as_deref().unwrap_or("").contains("OS/Clock/ntp/mount-ntp-clock.js")));
     }
 }

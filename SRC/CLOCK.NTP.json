@@ -2,7 +2,8 @@
   "CLOCK:NTP": {
     "type": "OcaBin",
     "schema_version": 1,
-    "phase": "planned",
+    "phase": "live",
+    "implemented_by": "PODS/POD.THIN/OS/Clock/ntp/mount-ntp-clock.js — the OS NTP clock tab loads this file (OsApi /api/os/file) and draws its identity, interface, topic and Servers columns, filled from NODE.BareMetal's clock report (interfaces_report.py, timedatectl show-timesync). The APK.audio/System/BareMetal/NTP/{node} topic itself has no publisher yet.",
     "description": {
       "En": "⏰ Network Time Protocol (NTP) bare metal clock — stratum 1/2 time server and client discipline."
     },
