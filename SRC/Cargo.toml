@@ -9,4 +9,6 @@ license = "MIT"
 [workspace]
 
 [dependencies]
+# The same lexical spelling every other crate uses (DA-03).
+apkaudio-contracts = { path = "../../../NODE.BareMetal/SRC/contracts/rust" }
 serde_json = "1.0"
