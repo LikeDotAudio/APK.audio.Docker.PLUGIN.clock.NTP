@@ -27,5 +27,4 @@ Score key: 3 meets the standard · 2 minor gaps · 1 significant gaps · 0 absen
 ## Findings
 1. **Good: the reader comes first.** `apkaudio-ocabin` holds `SRC/CLOCK.NTP.json` to the OcaBin shape, `schema_version`, `phase`, the contract-built root and the contract grammar; `build.rs` compiles it in.
 2. **Done — runtime consumer (DA-04).** The OS NTP clock tab (`OS/Clock/ntp/mount-ntp-clock.js`) loads this manifest and draws its declared shape; the manifest is `"phase": "live"` with `implemented_by` naming it, and README "Used by" says so.
-3. **Needs owner: push DATA.ESP32 and cut the next SDK tag.** Until then a clone of this repo alone cannot fetch `apkaudio-ocabin` at its `rev`, and against `sdk-v0.5` the `NTP` target is unknown (standalone `cargo test` fails `topic_root`, verified).
-4. **Waiting on root .apk.scripts — `check.sh data-readers`** builds with `--manifest-path` from the root, so the crate's local `[patch]` is not read and this crate fails against `sdk-v0.5` (handoff filed).
+3. **Root lane note (not this repo).** `check.sh data-readers` now passes this crate (sdk-v0.6 carries NTP) but, run with `--manifest-path` from the root, still rewrites its Cargo.lock (handoff to root filed).
