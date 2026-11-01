@@ -1,6 +1,6 @@
 [package]
 name = "apkaudio-data-ntp"
-version = "0.2.0"
+version = "2.0.0"
 edition = "2021"
 description = "Reads and checks the DATA.NTP OcaBin manifests (Bare Metal rule 1: write the reader first)."
 license = "MIT"
