@@ -9,5 +9,6 @@ How to use it and how it is built.
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — DATA.NTP |
 | [INTERFACES.md](INTERFACES.md) | APK.audio.Docker.PLUGIN.clock.NTP — interfaces and deployment |
+| [MANUAL.md](MANUAL.md) | DATA.NTP — manual |
 | [SMOKE.md](SMOKE.md) | Smoke test — DATA.NTP |
 <!-- /wiki:index -->
