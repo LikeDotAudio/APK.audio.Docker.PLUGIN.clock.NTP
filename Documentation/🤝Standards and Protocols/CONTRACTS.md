@@ -27,16 +27,16 @@ Blocks in this manifest: `Identity` (fields `identity`, `purpose`, `interface`, 
 |---|---|---|
 | `APK.audio/System/BareMetal/NTP/{node}` | declared by `SRC/CLOCK.NTP.json` | no publisher yet |
 
-The root is built from the contract: `topics::baremetal("NTP", [])` plus `/{node}` (`SRC/src/lib.rs:12-24`, `reader.rs:74-80`).
+The root is built from the contract: `topics::baremetal("NTP", [])` plus `/{node}` (`SRC/src/lib.rs:11-22`, `reader.rs:73-80`).
 
 ## Rust library `apkaudio-data-ntp`
 
 | Item | Meaning | Kept at |
 |---|---|---|
-| `TARGET` = `"NTP"`, `NODE_PLACEHOLDER` = `"{node}"` | the tree's two constants | `SRC/src/lib.rs:12-15` |
-| `TREE` | the compiled-in manifests | `SRC/src/lib.rs:18` |
-| `topic_root()` | the contract-built root | `SRC/src/lib.rs:21-24` |
-| `read()` | every manifest, or the first error | `SRC/src/lib.rs:26-29` |
+| `TARGET` = `"NTP"`, `NODE_PLACEHOLDER` = `"{node}"` | the tree's two constants | `SRC/src/lib.rs:11-14` |
+| `TREE` | the compiled-in manifests | `SRC/src/lib.rs:17` |
+| `topic_root()` | the contract-built root | `SRC/src/lib.rs:20-22` |
+| `read()` | every manifest, or the first error | `SRC/src/lib.rs:25-27` |
 | re-exports `Module`, `Phase`, `Tree`, `SCHEMA_VERSION` | from `apkaudio-ocabin` | `SRC/src/lib.rs:9` |
 
 ## Command line
@@ -52,3 +52,9 @@ The OS NTP tab loads the path `PODS/POD.THICK/DATA/DATA.NTP/SRC/CLOCK.NTP.json` 
 - `apkaudio-contracts` tag `sdk-v2.5`, `apkaudio-ocabin` tag `esp32-v2.5.0` (`SRC/Cargo.toml`).
 - AES70 class names on fields (`OcaBin`, `OcaBlock`, `OcaStringSensor`).
 - The manifest names NTPv4 / SNTP on UDP port 123 as the interface of the described clock.
+
+## Audit coverage
+
+Read for this audit (comment-only and blank lines and test modules skipped): `README.md`, `SRC/CLOCK.NTP.json`, `SRC/Cargo.toml`, `SRC/build.rs`, `SRC/src/lib.rs`, `SRC/src/main.rs`.
+
+Not read: `SRC/Cargo.lock`, `SRC/.gitignore`, test modules. The reader code is in DATA.ESP32 and was read there. The OS tab and WEB.OsApi code are in other repositories and were not read.
